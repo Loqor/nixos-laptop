@@ -3,7 +3,6 @@
 {
   imports = [
       ./hardware-configuration.nix
-      <home-manager/nixos>
     ];
 
   boot.loader.systemd-boot.enable = true;
@@ -53,6 +52,11 @@
 
   	wayland.enable = true;
   };
+
+  services.udev.packages = with pkgs; [
+  	yubikey-personalization
+  	libu2f-host
+  ];
 
   hardware.bluetooth.enable = true;
   services.blueman.enable = true;
@@ -115,6 +119,8 @@
 
   networking.hostName = "REQUIEM";
 
+  services.pcscd.enable = true;
+
   zramSwap.enable = true;
 
   networking.networkmanager.enable = true;
@@ -125,8 +131,6 @@
     enable = true;
     pulse.enable = true;
   };
-
-  home-manager.users.loqor = import ./home/home.nix;
 
   home-manager.backupFileExtension = "backup";
 
