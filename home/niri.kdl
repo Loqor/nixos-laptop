@@ -1,3 +1,12 @@
+debug {
+    	honor-xdg-activation-with-invalid-serial
+}
+
+cursor {
+	xcursor-theme "Bibata-Modern-Gruvbox-Dark"
+	xcursor-size 18
+}
+
 input {
     keyboard {
         xkb {
@@ -260,7 +269,9 @@ layout {
 // See the binds section below for more spawn examples.
 
 // This line starts ironbar, a commonly used bar for Wayland compositors.
-spawn-at-startup "ironbar"
+// spawn-at-startup "ironbar"
+
+spawn-at-startup "noctalia"
 
 spawn-sh-at-startup "swaybg -i ~/Downloads/nix_wallpaper_gruvbox.png"
 
@@ -269,7 +280,7 @@ spawn-sh-at-startup "swaybg -i ~/Downloads/nix_wallpaper_gruvbox.png"
 
 hotkey-overlay {
     // Uncomment this line to disable the "Important Hotkeys" pop-up at startup.
-    // skip-at-startup
+    skip-at-startup
 }
 
 // Uncomment this line to ask the clients to omit their client-side decorations if possible.
@@ -312,10 +323,11 @@ window-rule {
 }
 
 window-rule {
-	match app-id="Spotify"
-	match app-id="spotify"
-	tiled-state true
-	clip-to-geometry true
+    match app-id="Spotify"
+    match app-id="spotify"
+    min-height 500
+    max-height 500
+    clip-to-geometry true
 }
 
 // Example: block out two password managers from screen capture.
@@ -354,7 +366,7 @@ binds {
 
     // Suggested binds for running programs: terminal, app launcher, screen locker.
     Mod+Q hotkey-overlay-title="Open a Terminal: kitty" { spawn "kitty"; }
-    Mod+Space hotkey-overlay-title="Run an Application: rofi -show drun" { spawn "rofi" "-show" "drun"; }
+    Mod+Space hotkey-overlay-title="Run an Application: noctalia launcher" { spawn "noctalia" "msg" "panel-toggle" "launcher"; }
     Super+Alt+L hotkey-overlay-title="Lock the Screen: swaylock" { spawn "swaylock"; }
 
     // Use spawn-sh to run a shell command. Do this if you need pipes, multiple commands, etc.
@@ -381,9 +393,12 @@ binds {
     // Example brightness key mappings for brightnessctl.
     // You can use regular spawn with multiple arguments too (to avoid going through "sh"),
     // but you need to manually put each argument in separate "" quotes.
-    XF86MonBrightnessUp allow-when-locked=true { spawn "brightnessctl" "--class=backlight" "set" "+10%"; }
-    XF86MonBrightnessDown allow-when-locked=true { spawn "brightnessctl" "--class=backlight" "set" "10%-"; }
+    XF86MonBrightnessUp allow-when-locked=true { spawn "noctalia" "msg" "brightness-up"; }
+    XF86MonBrightnessDown allow-when-locked=true { spawn "noctalia" "msg" "brightness-down"; }
 
+	// Toggles touchpad controls (when niri updates)
+	// XF86TouchpadToggle   allow-when-locked=true repeat=false { toggle-touchpad; }
+	
     // Open/close the Overview: a zoomed-out view of workspaces and windows.
     // You can also move the mouse into the top-left hot corner,
     // or do a four-finger swipe up on a touchpad.
@@ -600,7 +615,7 @@ binds {
     // Mod+Shift+Space { switch-layout "prev"; }
 
     Mod+Shift+S { screenshot; }
-    // Ctrl+Print { screenshot-screen; }
+    Print { screenshot-screen; }
     // Alt+Print { screenshot-window; }
 
     // Applications such as remote-desktop clients and software KVM switches may

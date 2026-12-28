@@ -8,13 +8,22 @@
 			inputs.nixpkgs.follows = "nixpkgs";
 		};
 		spicetify-nix.url = "github:Gerg-L/spicetify-nix";
+		noctalia.url = "github:noctalia-dev/noctalia/cachix";
+		luciole.url = "github:noctalia-dev/luciole/cachix";
+		nur = {
+			url = "github:nix-community/NUR";
+			inputs.nixpkgs.follows = "nixpkgs";
+		};
 	};
 
-	outputs = { self, nixpkgs, home-manager, ... }@inputs: {
+	outputs = { self, nixpkgs, home-manager, nur, ... }@inputs: {
 		nixosConfigurations.REQUIEM = nixpkgs.lib.nixosSystem {
 			system = "x86_64-linux";
 			specialArgs = {inherit inputs; };
 			modules = [
+
+				{ nixpkgs.overlays = [ nur.overlays.default ]; }
+			
 				./configuration.nix
 				home-manager.nixosModules.home-manager
 				{

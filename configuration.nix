@@ -12,15 +12,25 @@
 
   boot.loader.systemd-boot.configurationLimit = 4;
 
-  boot.supportedFilesystems = [ "ntfs" ];
+  services.asusd.enable = true;
+  programs.rog-control-center.enable = true;  
 
-  security.pam.services.sddm.enableGnomeKeyring = true;
+  boot.supportedFilesystems = [ "ntfs" ];
 
   services.resolved.enable = true;
 
   services.xserver.videoDriver = [  "nvidia" ];
 
   programs.dconf.enable = true;
+
+  services.greetd.enable = true;
+  services.displayManager.noctalia-greeter = {
+  	enable = true;
+  	settings = {
+  		session.default = "Niri";
+  		user.default = "loqor";
+  	};
+  };
 
   xdg.portal = {
   	enable = true;
@@ -31,6 +41,10 @@
   		xdg-desktop-portal-gtk
   	];
   };
+
+  services.power-profiles-daemon.enable = true;
+  
+  services.upower.enable = true;
 
   hardware.nvidia = {
   	modesetting.enable = true;
@@ -44,14 +58,6 @@
   hardware.graphics.enable = true;
   hardware.graphics.enable32Bit = true;
   hardware.gpgSmartcards.enable = true;
-
-  services.displayManager.sddm = {
-  	enable = true;
-  	package = pkgs.kdePackages.sddm;
-  	# theme = 
-
-  	wayland.enable = true;
-  };
 
   services.udev.packages = with pkgs; [
   	yubikey-personalization
@@ -97,6 +103,16 @@
 
 
     settings = {
+		substituters = [
+			"https://cache.nixos.org?priority=10"
+			"https://noctalia.cachix.org"
+		];
+
+		trusted-public-keys = [
+		    "cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY="
+			"noctalia.cachix.org-1:pCOR47nnMEo5thcxNDtzWpOxNFQsBRglJzxWPp3dkU4="
+		];
+    
   		auto-optimise-store = true;
 
   		trusted-users = [
@@ -153,6 +169,7 @@
     xwayland-satellite
     slurp
     grimblast
+    nautilus
     grim
     ffmpeg
     zip
